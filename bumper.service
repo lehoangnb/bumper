@@ -1,0 +1,11 @@
+[Unit]
+Description=bumper service
+
+[Service]
+User=root
+WorkingDirectory=/root/bumper
+ExecStart=/bin/bash -c 'cd /root/bumper/ && pipenv run python -m bumper'
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
