@@ -1,0 +1,3 @@
+[submodule "sucks"]
+	path = sucks
+	url = https://github.com/lehoangnb/sucks.git
