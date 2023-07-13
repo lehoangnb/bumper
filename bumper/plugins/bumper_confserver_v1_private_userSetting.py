@@ -4,6 +4,7 @@ import logging
 import bumper
 from bumper import plugins
 from datetime import datetime
+import pytz
 
 
 class v1_private_userSetting(plugins.ConfServerApp):
@@ -46,7 +47,7 @@ class v1_private_userSetting(plugins.ConfServerApp):
                     ]
                 },
                 "msg": "操作成功",
-                "time": self.get_milli_time(datetime.utcnow().timestamp()),
+                "time": self.get_milli_time(datetime.now(pytz.timezone('Asia/Ho_Chi_Minh')).timestamp()),
             }
 
             return web.json_response(body)

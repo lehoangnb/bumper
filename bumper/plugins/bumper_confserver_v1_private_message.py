@@ -7,6 +7,7 @@ import bumper
 from bumper.models import *
 from bumper import plugins
 from datetime import datetime, timedelta
+import pytz
 
 
 class v1_private_message(plugins.ConfServerApp):
@@ -32,7 +33,7 @@ class v1_private_message(plugins.ConfServerApp):
                 "data": "N",
                 "msg": "操作成功",
                 "success": True,
-                "time": self.get_milli_time(datetime.utcnow().timestamp()),
+                "time": self.get_milli_time(datetime.now(pytz.timezone('Asia/Ho_Chi_Minh')).timestamp()),
             }
 
             return web.json_response(body)
@@ -47,7 +48,7 @@ class v1_private_message(plugins.ConfServerApp):
                 "data": {"hasNextPage": 0, "items": []},
                 "msg": "操作成功",
                 "success": True,
-                "time": self.get_milli_time(datetime.utcnow().timestamp()),
+                "time": self.get_milli_time(datetime.now(pytz.timezone('Asia/Ho_Chi_Minh')).timestamp()),
             }
 
             return web.json_response(body)

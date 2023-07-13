@@ -7,6 +7,7 @@ import bumper
 from bumper.models import *
 from bumper import plugins
 from datetime import datetime, timedelta
+import pytz
 
 
 class v1_private_campaign(plugins.ConfServerApp):
@@ -38,10 +39,10 @@ class v1_private_campaign(plugins.ConfServerApp):
                     "hasCampaign": "N",
                     "imageUrl": None,
                     "nextAlertTime": nextAlert,
-                    "serverTime": self.get_milli_time(datetime.utcnow().timestamp()),
+                    "serverTime": self.get_milli_time(datetime.now(pytz.timezone('Asia/Ho_Chi_Minh')).timestamp()),
                 },
                 "msg": "操作成功",
-                "time": self.get_milli_time(datetime.utcnow().timestamp()),
+                "time": self.get_milli_time(datetime.now(pytz.timezone('Asia/Ho_Chi_Minh')).timestamp()),
             }
 
             return web.json_response(body)
