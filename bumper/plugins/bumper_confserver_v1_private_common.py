@@ -119,7 +119,7 @@ class v1_private_common(plugins.ConfServerApp):
             for key in request.query["keys"].split(','):
                 data.append({
                     "key": key,
-                    "value": "Y"
+                    "value": "{\"publicKey\":\"abcabc1234\"}"
                 })
 
             body = {

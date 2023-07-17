@@ -28,7 +28,7 @@ class portal_api_neng(plugins.ConfServerApp):
 
     async def handle_neng_hasUnreadMessage(self, request):  # EcoVacs Home
         try:
-            body = {"code": 0, "data": {"hasUnRead": True}}
+            body = {"code": 0, "data": {"hasUnRead": False}}
 
             return web.json_response(body)
 
