@@ -14,7 +14,6 @@ from aiohttp import web
 from bumper import plugins
 from bumper.models import *
 
-
 class aiohttp_filter(logging.Filter):
     def filter(self, record):
         if (
@@ -353,10 +352,11 @@ class ConfServer:
     async def handle_login(self, request):
         try:
             user_devid = request.match_info.get("devid", "")
+            app_ver = request.match_info.get("appversion", "")
             countrycode = request.match_info.get("country", "us")
             apptype = request.match_info.get("apptype", "")
             confserverlog.info(
-                "client with devid {} attempting login".format(user_devid)
+                "client with devid {} attempting login APP Ver {}".format(user_devid, app_ver)
             )
             if bumper.use_auth:
                 if (
@@ -531,10 +531,11 @@ class ConfServer:
         async def login(self, request):
                 try:
                     user_devid = request.match_info.get("devid", "")
+                    app_ver = request.match_info.get("appversion", "")
                     countrycode = request.match_info.get("country", "us")
                     apptype = request.match_info.get("apptype", "")
                     confserverlog.info(
-                        "client with devid {} attempting login".format(user_devid)
+                        "client with devid {} attempting login APP Ver {}".format(user_devid, app_ver)
                     )
                     if bumper.use_auth:
                         if (
