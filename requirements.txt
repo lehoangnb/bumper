@@ -7,11 +7,11 @@ chardet==3.0.4
 docopt==0.6.2
 hbmqtt==0.9.5
 idna==2.8
-Jinja2==2.10.3
+Jinja2==2.11.3
 MarkupSafe==1.1.1
 multidict==4.5.2
 passlib==1.7.2
-PyYAML==5.3b1
+PyYAML
 six==1.13.0
 tinydb==3.15.2
 transitions==0.7.1
