@@ -35,7 +35,7 @@ class MQTTHelperBot:
         try:
             if self.Client is None:
                 self.Client = MQTTClient(
-                    client_id=self.client_id, config={"check_hostname": False, "reconnect_retries": 20}
+                    client_id=self.client_id, config={"check_hostname": False, "reconnect_retries": 20, "keep_alive": 15}
                 )
 
             await self.Client.connect(
